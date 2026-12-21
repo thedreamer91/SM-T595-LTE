@@ -45,7 +45,7 @@ Latest builds are in [Releases](https://github.com/thedreamer91/SM-T595-LTE/rele
 
 ## Building
 
-Sync LineageOS 24.0 and add this local manifest as `.repo/local_manifests/gta2xllte.xml`:
+Sync the gta2xl LineageOS 24.0 manifest (LineageOS plus UDPSendToFailed's forks of art, frameworks/base, the msm8953 audio/display HALs, bt and Updater) and add this local manifest as `.repo/local_manifests/gta2xllte.xml`:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -60,7 +60,7 @@ Sync LineageOS 24.0 and add this local manifest as `.repo/local_manifests/gta2xl
 Then:
 
 ```
-repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
+repo init -u https://github.com/UDPSendToFailed/android.git -b lineage-24.0 --git-lfs
 repo sync
 cd frameworks/opt/telephony && git am ../../../device/samsung/gta2xlwifi/patches/frameworks/opt/telephony/*.patch && cd -
 source build/envsetup.sh
