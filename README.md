@@ -41,6 +41,33 @@ Latest builds are in [Releases](https://github.com/thedreamer91/SM-T595-LTE/rele
 - Kernel: https://github.com/thedreamer91/android_kernel_samsung_gta2xlwifi/tree/lineage-24.0-gta2xllte
 - Device tree: https://github.com/thedreamer91/android_device_samsung_gta2xlwifi/tree/lineage-24.0-gta2xllte
 - Framework patches needed for the build are in the device tree, under `patches/`
+- Vendor blobs: https://github.com/thedreamer91/proprietary_vendor_samsung/tree/lineage-24.0-gta2xllte
+
+## Building
+
+Sync LineageOS 24.0 and add this local manifest as `.repo/local_manifests/gta2xllte.xml`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="thedreamer91" fetch="https://github.com/thedreamer91" />
+  <project path="device/samsung/gta2xlwifi" name="android_device_samsung_gta2xlwifi" remote="thedreamer91" revision="lineage-24.0-gta2xllte" />
+  <project path="kernel/samsung/gta2xlwifi" name="android_kernel_samsung_gta2xlwifi" remote="thedreamer91" revision="lineage-24.0-gta2xllte" />
+  <project path="vendor/samsung" name="proprietary_vendor_samsung" remote="thedreamer91" revision="lineage-24.0-gta2xllte" />
+</manifest>
+```
+
+Then:
+
+```
+repo init -u https://github.com/LineageOS/android.git -b lineage-24.0 --git-lfs
+repo sync
+cd frameworks/opt/telephony && git am ../../../device/samsung/gta2xlwifi/patches/frameworks/opt/telephony/*.patch && cd -
+source build/envsetup.sh
+brunch lineage_gta2xlwifi-cp2a-userdebug
+```
+
+The release builds are signed with private keys that are not published, so your own build will use different keys (clean install needed when switching).
 
 ## Credits
 
