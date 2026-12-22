@@ -1,5 +1,20 @@
 [
   {
+    "datetime": 1797954334,
+    "files": [
+      {
+        "filename": "lineage-24.0-20261222-UNOFFICIAL-ril19j-gta2xllte.zip",
+        "sha256": "e89f2d0f20ba497d435a7837ae3c253b4e557e9c74113891849e573db15c902f",
+        "size": 1052538813,
+        "url": "https://github.com/thedreamer91/SM-T595-LTE/releases/download/ril19j-20261222/lineage-24.0-20261222-UNOFFICIAL-ril19j-gta2xllte.zip",
+        "os_patch_level": "2026-12-01",
+        "os_sdk_level": 37
+      }
+    ],
+    "type": "unofficial",
+    "version": "24.0"
+  },
+  {
     "datetime": 1797938513,
     "files": [
       {
