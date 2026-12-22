@@ -73,3 +73,20 @@ The release builds are signed with private keys that are not published, so your 
 
 - UDPSendToFailed for the gta2xlwifi device tree, kernel and SM-T590 builds
 - The LineageOS team
+
+## OTA updates
+
+From the first build that includes it, the ROM's Updater app (Settings → System →
+Updates) checks `ota/gta2xllte.json` in this repository for new builds.
+
+To publish a build as an OTA update:
+
+1. Create the GitHub release and upload the zip, unchanged, as a release asset.
+2. Add it to the list: `python3 tools/mkota.py <zip> <release-tag>`
+   (for example `python3 tools/mkota.py lineage-24.0-20261223-UNOFFICIAL-ril19g-gta2xllte.zip ril19g-20261223`).
+   The script reads the build time from the zip, so it must be the exact file you uploaded.
+3. Commit and push `ota/gta2xllte.json`.
+
+The Updater only offers builds newer than the installed one, of the same type
+(UNOFFICIAL), and checks the download against the SHA-256 in the list.
+
